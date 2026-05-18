@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+import os
+import sys
+import time
+from google import genai
+from google.genai import types
+
+CYAN = "\033[0;36m"
+BOLD_CYAN = "\033[1;36m"
+GREEN = "\033[0;32m"
+BOLD_GREEN = "\033[1;32m"
+WHITE = "\033[0;37m"
+RED = "\033[0;31m"
+RESET = "\033[0m"
+
+def type_effect(text, delay=0.006):
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    print()
+
+def voidscope_scan_animation():
+    print(f"{CYAN}[!] VOIDSCOPE ENGINE INITIALIZED...")
+    time.sleep(0.3)
+    print(f"{CYAN}[+] TUNNELING THROUGH GOOGLE ORBITAL SEARCH...")
+    time.sleep(0.3)
+    sys.stdout.write(f"{CYAN}[+] EXTRACTING CYBER INTELLIGENCE: ")
+    
+    frames = ["◢", "◣", "◤", "◥"]
+    for _ in range(12):
+        for frame in frames:
+            sys.stdout.write(f"\r{CYAN}[+] EXTRACTING CYBER INTELLIGENCE: {BOLD_CYAN}{frame}{RESET}")
+            sys.stdout.flush()
+            time.sleep(0.05)
+    print(f"\r{CYAN}[+] EXTRACTING CYBER INTELLIGENCE: {BOLD_GREEN}COMPLETE{RESET}\n")
+
+def main():
+    if len(sys.argv) < 2:
+        print(f"{RED}Usage: voidscope <target_query>{RESET}")
+        sys.exit(1)
+        
+    query = " ".join(sys.argv[1:])
+    
+    # এটি আপনার কালির সিস্টেম থেকে অটোমেটিক GEMINI_API_KEY রিড করবে
+    client = genai.Client()
+    
+    voidscope_scan_animation()
+    
+    try:
+        response = client.models.generate_content(
+            model='gemini-2.5-flash',
+            contents=query,
+            config=types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())],
+            ),
+        )
+        
+        print(f"{BOLD_CYAN}=== [ VOIDSCOPE INTELLIGENCE FEED ] ==={RESET}")
+        type_effect(f"{GREEN}{response.text}{RESET}")
+        print(f"{BOLD_CYAN}======================================={RESET}\n")
+        
+        print(f"{BOLD_CYAN}[+] BROADCAST SOURCES DISCOVERED:{RESET}")
+        try:
+            chunks = response.candidates.grounding_metadata.grounding_chunks
+            for chunk in chunks:
+                if chunk.web:
+                    print(f"  {CYAN}--> {WHITE}{chunk.web.title} {CYAN}[{WHITE}{chunk.web.uri}{CYAN}]{RESET}")
+        except (AttributeError, IndexError):
+            print(f"  {RED}[!] No external matrix footprints recorded.{RESET}")
+            
+    except Exception as e:
+        print(f"\n{RED}[!] VOIDSCOPE CRITICAL ERROR: {e}{RESET}")
+
+if __name__ == "__main__":
+    main()
